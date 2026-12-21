@@ -1,0 +1,13 @@
+# 编译产物
+build/
+*.exe
+*.o
+*.obj
+*.out
+
+# 临时文件
+temp/
+
+# 编辑器
+.vscode/
+.idea/
