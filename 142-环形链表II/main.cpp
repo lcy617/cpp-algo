@@ -53,6 +53,20 @@ void makeCycle(ListNode* head, int pos) {
 // TODO: 在这里手写你的实现，替换掉下面的 return nullptr;
 ListNode* detectCycle(ListNode* head) {
     // 你的代码写在这里
+    ListNode* slow = head;
+    ListNode* fast = head;
+    while (fast != nullptr && fast->next != nullptr) {
+        slow = slow->next;
+        fast = fast->next->next;
+        if (slow == fast) {
+            slow = head;
+            while (slow != fast) {
+                slow = slow->next;
+                fast = fast->next;
+            }
+            return slow;
+        }
+    }
     return nullptr;
 }
 
