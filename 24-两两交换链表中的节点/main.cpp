@@ -50,7 +50,20 @@ vector<int> toVector(ListNode* head) {
 // TODO: 在这里手写你的实现，替换掉下面的 return head;
 ListNode* swapPairs(ListNode* head) {
     // 你的代码写在这里
-    return head;
+    ListNode* dummy = new ListNode(0);
+    dummy->next = head;
+    ListNode* prev = dummy;
+    while (prev->next != nullptr && prev->next->next != nullptr) {
+        ListNode* first = prev->next;
+        ListNode* second = first->next;
+        first->next = second->next;
+        second->next = first;
+        prev->next = second;
+        prev = first;  // 关键：prev 前进到这一对的后半，继续处理下一对
+    }   
+    ListNode* newHead = dummy->next;
+    delete dummy;
+    return newHead;
 }
 
 int main() {
